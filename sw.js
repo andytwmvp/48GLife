@@ -19,6 +19,16 @@ function scopedUrl(path) {
   return new URL(path, self.registration.scope).toString();
 }
 
+function fetchAndCache(request, options) {
+  return fetch(request, options).then((response) => {
+    if (!response.ok) return response;
+    return caches.open(CACHE_NAME)
+      .then((cache) => cache.put(request, response.clone()))
+      .catch(() => undefined)
+      .then(() => response);
+  });
+}
+
 function currentCacheMatch(request) {
   return caches.open(CACHE_NAME).then((cache) => cache.match(request));
 }
@@ -44,31 +54,23 @@ self.addEventListener("fetch", (event) => {
   const requestUrl = new URL(request.url);
   if (request.method !== "GET" || requestUrl.origin !== self.location.origin || !requestUrl.href.startsWith(self.registration.scope)) return;
 
-  if (request.mode === "navigate") {
-    event.respondWith(fetch(request).then((response) => {
-      if (!response.ok) return response;
-      return caches.open(CACHE_NAME)
-        .then((cache) => cache.put(request, response.clone()))
-        .catch(() => undefined)
-        .then(() => response);
-    }).catch(() => currentCacheMatch(request).then((cached) => {
-      if (cached) return cached;
-      const scopePath = new URL(self.registration.scope).pathname;
-      const relativePath = new URL(request.url).pathname.slice(scopePath.length);
-      const route = relativePath.split("/").filter(Boolean)[0];
-      const fallback = route === undefined || route === "404.html" ? "index.html" : `${route}/index.html`;
-      return currentCacheMatch(scopedUrl(fallback)).then((routeCached) => routeCached ?? currentCacheMatch(scopedUrl("index.html")));
-    })));
+  const staticAssetPath = new URL("_next/static/", self.registration.scope).pathname;
+  if (requestUrl.pathname.startsWith(staticAssetPath)) {
+    event.respondWith(currentCacheMatch(request).then((cached) => cached ?? fetchAndCache(request)));
     return;
   }
 
-  event.respondWith(
-    currentCacheMatch(request).then((cached) => cached ?? fetch(request).then((response) => {
-      if (!response.ok) return response;
-      return caches.open(CACHE_NAME)
-        .then((cache) => cache.put(request, response.clone()))
-        .catch(() => undefined)
-        .then(() => response);
-    })),
-  );
+  // Exported route payloads keep their names between builds, including Next.js .txt files.
+  event.respondWith(fetchAndCache(request, { cache: "no-cache" }).catch(async () => {
+    const cached = await currentCacheMatch(request);
+    if (cached) return cached;
+    if (request.mode !== "navigate") return Response.error();
+    const scopePath = new URL(self.registration.scope).pathname;
+    const relativePath = requestUrl.pathname.slice(scopePath.length);
+    const route = relativePath.split("/").filter(Boolean)[0];
+    const fallback = route === undefined || route === "404.html" ? "index.html" : `${route}/index.html`;
+    return (await currentCacheMatch(scopedUrl(fallback)))
+      ?? (await currentCacheMatch(scopedUrl("index.html")))
+      ?? Response.error();
+  }));
 });
