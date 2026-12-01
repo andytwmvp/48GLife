@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
 2:I[28808,[],"ClientPageRoot"]
-3:I[49515,["585","static/chunks/585-abf547da5a27f63c.js","74","static/chunks/74-888fee9a5d4446a2.js","931","static/chunks/931-b3fa1e9963787875.js","721","static/chunks/721-6e8d4e57ef8d5a7d.js","111","static/chunks/111-580527e8459c2669.js","603","static/chunks/603-6de341a096ae24a3.js","608","static/chunks/608-8f793dfd7a6cff3e.js","693","static/chunks/693-ba4906b8ec2a00d5.js","868","static/chunks/app/new-game/page-745833711190bde7.js"],"default"]
+3:I[49515,["585","static/chunks/585-abf547da5a27f63c.js","74","static/chunks/74-888fee9a5d4446a2.js","931","static/chunks/931-b3fa1e9963787875.js","721","static/chunks/721-6e8d4e57ef8d5a7d.js","111","static/chunks/111-580527e8459c2669.js","603","static/chunks/603-6de341a096ae24a3.js","608","static/chunks/608-8f793dfd7a6cff3e.js","693","static/chunks/693-ba4906b8ec2a00d5.js","868","static/chunks/app/new-game/page-00cb9048d001e7a7.js"],"default"]
 6:I[45572,[],"OutletBoundary"]
 7:"$Sreact.suspense"
 b:I[45572,[],"ViewportBoundary"]
