@@ -1,2 +1,2 @@
-:HL["/48GLife/_next/static/css/258282aacfa923d5.css","style"]
+:HL["/48GLife/_next/static/css/f0dfb4b12e4c3ccf.css","style"]
 0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"about","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"v0.10.2-d39577fcd3ec"}
