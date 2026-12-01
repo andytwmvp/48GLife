@@ -1,2 +1,2 @@
-:HL["/48GLife/_next/static/css/37d35668823c7029.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"research","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"v0.10.2-pages-5daf38c-work-review"}
+:HL["/48GLife/_next/static/css/73ed07eed8799adc.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"research","param":null,"prefetchHints":4192,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}}}},"staleTime":300,"buildId":"v0.10.2-pages-weekly-workflow"}
