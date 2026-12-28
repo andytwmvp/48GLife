@@ -1,2 +1,2 @@
-:HL["/48GLife/_next/static/css/ae8a6dbaac1ea191.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"v0.10.2-d4011a3ed9f9"}
+:HL["/48GLife/_next/static/css/212e5b966f394124.css","style"]
+0:{"tree":{"name":"","param":null,"prefetchHints":4176,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":4256,"slots":null}}},"staleTime":300,"buildId":"v0.10.2-750ea0e67421"}
